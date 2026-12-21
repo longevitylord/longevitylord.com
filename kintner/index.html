@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Kintner quiz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9ad6cb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1b);--ink:light-dark(#141a1a,#e9f1ef);--soft:light-dark(#4b5757,#a9b9b7);--sea:light-dark(#9ad6cb,#1d5a56);--mist:light-dark(#e6f5f1,#162829);--red:light-dark(#b9152b,#ff8088);--line:light-dark(#c9d6d3,#33484a);--ok:light-dark(#0b6b57,#7fe0c8)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,40px)}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(30px,5vw,60px);padding-inline:max(5vw,18px)}.in{max-width:1080px;margin:auto}
+header{background:var(--sea);position:relative;overflow:clip}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,5vw,64px);align-items:end}
+.top>div{padding-bottom:clamp(20px,4vw,48px)}
+.top img{display:block;width:100%;max-width:340px;height:auto;margin-left:auto;filter:contrast(1.05)}
+.belt{display:block;width:100%;height:76px;margin-top:-1px;position:relative;background:var(--sea)}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+button,.pick a{font:700 18px/1.2 "Source Sans 3",system-ui,sans-serif;min-height:50px;padding:12px 22px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border-radius:6px}
+.pick a[aria-current=true],button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+ol{list-style:none;margin:0;padding:0}
+#list li{padding:22px 0;border-top:1px solid var(--line);font-size:clamp(20px,2.3vw,23px);line-height:1.6}
+#list li:first-child{border-top:0}
+input{font:700 20px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--red);background:var(--mist);border:0;border-bottom:3px solid var(--ink);border-radius:4px 4px 0 0;padding:6px 10px;height:44px;width:var(--w,7em);max-width:100%;vertical-align:baseline;margin:2px 3px}
+li.ok input{color:var(--ok);border-color:var(--ok)}
+.say{font-size:17px;line-height:1.45;color:var(--soft);min-height:0;margin:8px 0 0;max-width:62ch}.say b{color:var(--ink)}
+.acts{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 18px}.acts button{border:0;padding:8px 0;min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+li.ok .acts,li.open .acts{display:none}
+.mem{background:var(--mist)}.mem li input{width:min(100%,22em);display:block;margin-top:8px;background:var(--bg)}
+.score{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:10px max(5vw,18px);font-weight:700}
+.score div{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:16px}
+.end{background:var(--sea)}.end .pick{margin:6px 0 14px}
+small{font-size:15px;color:var(--soft)}.end small{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:620px){.top{grid-template-columns:1fr}.top img{margin:0 auto;max-width:230px}.top>div{padding-bottom:0}.pick a,.end button{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header><div class="band" style="padding-bottom:0"><div class="in top">
+<div><h1 id="title">How well do you know Pop Pop?</h1>
+<p>Dr. Burton Kintner was a small-town kid, a doctor, a gardener, a county coroner, and the man who bolted seat belts into the family car when hardly anyone had them.</p>
+<p>Fill in the blanks. Pick your quiz.</p>
+<nav class="pick" aria-label="Choose a quiz"><a href="#grandkids" id="goG">I'm a grandkid</a><a href="#daughters" id="goD">I'm a daughter</a></nav></div>
+<img src="burton-1950.jpg" width="930" height="1251" alt="Newspaper portrait of Dr. Burton Kintner in a suit and tie, 1950">
+</div></div>
+<svg class="belt" viewBox="0 0 1200 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafcfc"/><stop offset=".48" stop-color="#b8c4c5"/><stop offset=".52" stop-color="#8d9b9d"/><stop offset="1" stop-color="#dfe6e6"/></linearGradient>
+<pattern id="w" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0M-1 1 1-1M5 7 7 5" stroke="#8c0d1e" stroke-width="1.3"/></pattern></defs>
+<rect y="6" width="1200" height="64" fill="#b9152b"/><rect y="6" width="1200" height="64" fill="url(#w)"/>
+<path d="M0 13H1200M0 63H1200" stroke="#f3b7bd" stroke-width="1.6" stroke-dasharray="9 6"/>
+<rect x="520" width="160" height="76" rx="9" fill="url(#m)" stroke="#5f6d6f" stroke-width="1.5"/><rect x="536" y="12" width="128" height="52" rx="6" fill="none" stroke="#6f7d7f" stroke-width="1.5"/>
+<path d="M556 20h74q22 0 22 18t-22 18h-74z" fill="url(#m)" stroke="#5f6d6f" stroke-width="1.5"/><circle cx="547" cy="38" r="4" fill="#5f6d6f"/></svg>
+</header>
+
+<div class="score"><div><span id="who">Grandkids' quiz</span><span id="score" role="status">0 of 12</span></div></div>
+
+<main>
+<section class="band" id="quiz"><div class="in"><ol id="list"></ol></div></section>
+<section class="band mem" id="mem" hidden><div class="in"><h2>Only you know these</h2>
+<p>There is no right answer to check. These are the holes in the story, and you four may be the only people who can fill them. A guess or "ask Milne" counts.</p><ol id="mlist"></ol></div></section>
+<section class="band end"><div class="in"><h2 id="endh">Send Eddy your answers</h2>
+<p>This opens a text or email with your answers filled in. You choose who gets it.</p>
+<div class="pick"><button class="main" id="share">Send my answers</button><button id="copy">Copy my answers</button><button id="clear">Start over</button></div>
+<p id="done" role="status"></p>
+<small>What you type stays in this browser until you send it. Family memories and newspaper records are both in here, and each answer says which it is.</small></div></section>
+</main>
+
+<script>{
+const Q={
+grandkids:{name:"Grandkids' quiz",title:"How well do you know Pop Pop?",q:[
+["Every Thanksgiving he chased the kids around doing the ___ dance.",["turkey"],"It was already on the table.","He carved the meat off, picked up the whole carcass and danced it after you. Family memory."],
+["Nanny Yi played \"Turkey in the ___\" on the piano while he did it.",["straw"],"Same thing you'd find in a barn.","An exchange student from Japan once saw it and went home to describe the famous American custom. Yi's own story."],
+["Eddy was sure he had ___ on his arms.",["turtles","box turtles","a turtle","turtle"],"Slow, with shells.","Those were his biceps. Two or three grandkids could hang off him at once. Family memory."],
+["At breakfast he taught you to squeeze the last drop out of a ___.",["grapefruit"],"Served with a serrated spoon.","Lauren still teaches her own kids to do it. Family memory."],
+["In retirement he'd stop and teach you the name of any plant in his ___.",["greenhouse","green house"],"Glass walls, very warm.","He set it up before he retired, so he'd have something he loved to do. Family memory."],
+["As a boy he took violin lessons, but mostly used the violin case as a ___.",["sled","snow sled","sledge"],"Think snow.","His friend Jakey Meyer rode his too, then grew up to play the violin for a living. Family memory."],
+["If he hadn't been a doctor, he said he'd have been a ___.",["farmer"],"Most of the boys in his grade school became one.","He told Milne that while they were working in the yard. Family memory."],
+["Nanny Yi called everyone in to dinner with a ___ you could hear down by the river.",["cowbell","cow bell","bell"],"It once hung on a cow.","From Yi's own letter to the grandkids."],
+["From 1947 to 1956 he was the county ___, called out day and night.",["coroner"],"It's the job of finding out how someone died.","County records list 639 cases under his name, and 255 of them were car crashes. On the record."],
+["After all those crashes, he bolted seat ___ into the family car.",["belts","belt"],"Click.","Sara remembers watching him put the bolts through the floor, about 1953. Family memory."],
+["The first ones came out of a ___.",["jet","airplane","plane","aeroplane","jet airplane","jet plane","aircraft","an airplane","a jet"],"Pilots had them long before drivers did.","They came by way of a former pilot. Family memory."],
+["He wanted a law putting belts in every car, but wearing one should be your own ___.",["choice","decision"],"It's up to you.","That's how Eddy remembers his view: make the car makers put them in, then trust people to decide. Family memory."]]},
+daughters:{name:"Daughters' quiz",title:"How well do you know Dad?",q:[
+["He met Mom in New York in 1944, while she was training as a stewardess for ___ Airlines.",["american"],"One word. The country she flew over.","From Yi's 2005 Christmas letter."],
+["She was living at the ___ Hotel for women. He and his housemate had been there many, many times before.",["barbizon"],"63rd and Lexington.","Yi thought it was his first visit. She found out otherwise from his brother Bob's book of interviews with him."],
+["At a church outing he was in water up to his nose until ___ Meyer pushed him up the bank.",["jakey","jake","jakie"],"The violinist.","He told Sara near the end of his life, and it took him real effort to get it out. Without Jakey, none of you would be here."],
+["He was named county coroner in October of 19___.",["47","1947"],"Two years after the war.","The Nappanee paper reported it. He took over from Dr. Wagner. On the record."],
+["When a call came he'd ask, \"Anyone want to go ___?\"",["along"],"As in, keep him company.","Sara wishes she had said \"take me\" every time. Family memory."],
+["Years later Milne asked why he brought people. \"Well, it was company. And, it was ___.\"",["interesting"],"Same reason you're doing this quiz, we hope.","Family memory, from Milne."],
+["The Pontiac came through a salesman named ___ Higgins.",["bunk"],"Also a kind of bed.","He rode along on coroner calls too. Family memory."],
+["Dad's own safety car had roll bars in ___ directions. Race cars had two to four.",["eight","8"],"Think octopus.","Theresa remembered that. Eddy has the drawing. Family memory."],
+["He thought one of the safest cars on the road was the ___, which Starr found the height of uncool.",["checker","checker cab","checkercab","taxi","cab"],"Bright yellow, with a meter.","Family memory, from Starr."],
+["In April 1962 he was fined $5 plus costs for doing 77 in a ___ zone.",["65"],"He was 12 over.","With costs it came to $22.75. On the record, in the newspaper."],
+["Easter dresses: Milne was the Blue Fairy, Sara was Rose, Theresa was Sunshine, and Starr was ___.",["toast","toasty"],"The brown one.","Not always a welcome nickname. Family memory."],
+["Everyone else went swimming at the club. He stayed home in the garden and told Milne, \"This is my ___.\"",["play"],"The opposite of work.","It changed how she thought about both. Family memory."],
+["On the way to Tennessee: \"Mamma, why was Daddy ___ along behind the car back there?\"",["running"],"He'd climbed out to nap in the back.","Yi heard the door slam and drove off. From Yi's own letter."],
+["He wanted a law putting belts in every car, but wearing one should be your own ___.",["choice","decision"],"It's up to you.","That's how Eddy remembers it. Do you?"]],
+m:[
+["belts","The jet pilot who gave Dad the seat belts was"],
+["brown","\"Sergeant Brown\" with the better door locks was (first name, or state police?)"],
+["boy","The boy who was thrown against the mirror: how old, what year, near where?"],
+["first","The first time I was buckled in, I was sitting"],
+["letters","Mom's letters about Dad and car safety went to"],
+["book","Uncle Bob's book, \"The Life of Burton Edward Kintner\", is now at"],
+["paper","Milne's college paper about Dad and the coroner calls is"],
+["law","What Dad said about a seat belt law was"]]}};
+const $=i=>document.getElementById(i),KEY="kintner-quiz-1";
+let mode="grandkids",st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const norm=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9 ]/g,"").replace(/^(a|an|the|his|my) /,"").replace(/ /g,"");
+const near=(a,b)=>{if(a===b)return true;if(b.length<5||/\d/.test(b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);return A.slice(1)===B.slice(1)||A.slice(1)===B||A===B.slice(1)||(A[0]===B[1]&&A[1]===B[0]&&A.slice(2)===B.slice(2))};
+const right=(v,as)=>{v=norm(v);return !!v&&as.some(a=>near(v,norm(a)))};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const rec=()=>st[mode]??={};
+function tally(){const s=rec();let n=0;Q[mode].q.forEach((q,i)=>{if(s[i]&&!s["r"+i]&&right(s[i],q[1]))n++});$("score").textContent=n+" of "+Q[mode].q.length;return n}
+function draw(){
+ const d=Q[mode],s=rec();$("title").textContent=d.title;$("who").textContent=d.name;
+ $("goG").setAttribute("aria-current",mode==="grandkids");$("goD").setAttribute("aria-current",mode==="daughters");
+ $("list").replaceChildren(...d.q.map((q,i)=>{
+  const [a,b]=q[0].split("___"),inp=el("input",{id:"q"+i,type:"text",autocomplete:"off",autocapitalize:"none",spellcheck:false,value:s[i]||""});
+  inp.setAttribute("aria-label",q[0].replace("___","blank"));inp.style.setProperty("--w",Math.max(4,Math.min(9,q[1][0].length*.72+2.4))+"em");
+  if(/^\d+$/.test(q[1][0]))inp.inputMode="numeric";
+  const say=el("p",{className:"say"});say.setAttribute("role","status");
+  const hint=el("button",{type:"button",textContent:"Give me a hint"}),show=el("button",{type:"button",textContent:"Show the answer"});
+  const li=el("li",{},el("div",{},a,inp,b),say,el("div",{className:"acts"},hint,show));
+  const check=()=>{const v=inp.value.trim();li.className="";if(s["r"+i]){li.className="open";inp.value=q[1][0];say.replaceChildren(q[3])}
+   else if(right(v,q[1])){li.className="ok";say.replaceChildren(el("b",{textContent:"Yes. "}),q[3])}else say.textContent=v?"Not quite. Try again, or take a hint.":"";tally()};
+  inp.oninput=()=>{s[i]=inp.value;delete s["r"+i];save();if(right(inp.value,q[1])||li.className)check()};
+  inp.onchange=check;inp.onkeydown=e=>{if(e.key==="Enter"){check();const n=$("q"+(i+1));if(li.className==="ok"&&n)n.focus()}};
+  hint.onclick=()=>{say.textContent="Hint: "+q[2]};show.onclick=()=>{s["r"+i]=1;s[i]="";save();check()};
+  if(s[i]||s["r"+i])check();return li}));
+ $("mem").hidden=!d.m;
+ $("mlist").replaceChildren(...(d.m||[]).map(([k,t])=>{const inp=el("input",{id:"m-"+k,type:"text",value:s["m"+k]||""});inp.oninput=()=>{s["m"+k]=inp.value;save()};return el("li",{},el("label",{htmlFor:"m-"+k,textContent:t}),inp)}));
+ [...$("mlist").children].forEach(l=>l.style.cssText="padding:14px 0;font-size:20px");
+ $("done").textContent="";tally()}
+function text(){const d=Q[mode],s=rec();let t=d.name+": "+tally()+" of "+d.q.length+"\n\n";
+ d.q.forEach((q,i)=>{t+=(i+1)+". "+q[0].replace("___","["+(s["r"+i]?"looked it up":(s[i]||"blank"))+"]")+"\n"});
+ if(d.m){t+="\nOnly you know these:\n";d.m.forEach(([k,l])=>{if(s["m"+k])t+="- "+l+": "+s["m"+k]+"\n"})}return t}
+async function copy(){try{await navigator.clipboard.writeText(text());$("done").textContent="Copied. Paste it into a text or email to Eddy."}catch(e){$("done").textContent="Your browser blocked copying. Take a screenshot and send that."}}
+$("copy").onclick=copy;
+$("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:Q[mode].name,text:text()});$("done").textContent="Thank you!"}catch(e){if(e.name!=="AbortError")copy()}}else copy()};
+let sure=0;$("clear").onclick=()=>{if(!sure){sure=1;$("clear").textContent="Tap again to erase";setTimeout(()=>{sure=0;$("clear").textContent="Start over"},4000);return}sure=0;$("clear").textContent="Start over";st[mode]={};save();draw();$("quiz").scrollIntoView()};
+function route(scroll){const h=location.hash.slice(1);if(Q[h])mode=h;draw();if(scroll&&Q[h])$("quiz").scrollIntoView()}
+addEventListener("hashchange",()=>route(true));route(false);
+}</script></body></html>
